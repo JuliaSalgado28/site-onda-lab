@@ -24,7 +24,7 @@ Para trocar uma versão, basta substituir o arquivo mantendo o nome. Para mudar 
 3. Copie todo o conteúdo do arquivo `leads/google-apps-script.gs` e cole no editor. Salve (ícone de disquete ou Ctrl+S).
 4. Ajuste, se quiser, as duas linhas do topo:
    - `AVISAR_POR_EMAIL = true` → manda um e-mail a cada novo lead.
-   - `EMAILS_AVISO = 'julia@ondalab.com.br'` → quem recebe o aviso (separe com vírgula para mais pessoas).
+   - `EMAILS_AVISO = 'andreia@ondalab.com.br'` → quem recebe o aviso (separe com vírgula para mais pessoas).
 5. Clique em **Implantar → Nova implantação**.
    - Em "Selecionar tipo" (engrenagem), escolha **App da Web**.
    - **Executar como:** *Eu* (sua conta).

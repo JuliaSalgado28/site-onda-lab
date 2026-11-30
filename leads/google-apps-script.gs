@@ -10,7 +10,7 @@
 
 var ABA = 'Leads';
 var AVISAR_POR_EMAIL = true;                 // false para desligar o aviso
-var EMAILS_AVISO = 'julia@ondalab.com.br';   // separe por vírgula para mais de um destinatário
+var EMAILS_AVISO = 'andreia@ondalab.com.br';   // separe por vírgula para mais de um destinatário
 
 var COLUNAS = ['Data/hora', 'Nome', 'E-mail', 'Cargo', 'Empresa', 'Consentimento', 'Origem', 'Página', 'UTM', 'IP/UA'];
 
