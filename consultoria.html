@@ -218,6 +218,11 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
   .nav-dd.open > .nav-dd-menu { display: block; }
   .nav-dd-menu li a { padding: 0.55rem 0.6rem; }
 }
+/* ---- botao "Acessar plataforma": escondido; aparece so com ?plataforma=ver (desliga com ?plataforma=sair) ---- */
+.nav-links .nav-plataforma { border: 1.5px solid var(--teal); color: var(--teal); padding: 0.5rem 1.2rem; border-radius: 4px; font-weight: 600; }
+.nav-links .nav-plataforma:hover { background: var(--teal); color: #fff; }
+@media (min-width: 901px) and (max-width: 1180px) { .nav-links:has(.nav-plataforma-item:not([hidden])) { gap: 1rem; } }
+@media (max-width: 900px) { .nav-links.open > li > .nav-plataforma { display: inline-block; padding: 0.55rem 1.3rem; margin-top: 0.8rem; } }
 </style>
 </head>
 <body>
@@ -237,8 +242,20 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
     <li><a href="projeto-proprietario.html">Projeto Proprietário</a></li>
     <li><a href="quem-somos.html">Quem Somos</a></li>
     <li><a href="contato.html" class="nav-cta">Fale com a gente</a></li>
+    <li class="nav-plataforma-item" id="nav-plataforma" hidden><a href="https://plataforma-inteligencia-viva.vercel.app" class="nav-plataforma" target="_blank" rel="noopener">Acessar plataforma</a></li>
   </ul>
 </nav>
+<script>
+  (function(){
+    var v = new URLSearchParams(location.search).get('plataforma'), on = v === 'ver';
+    try {
+      if (v === 'ver') localStorage.setItem('ondalab_plataforma','1');
+      if (v === 'sair') localStorage.removeItem('ondalab_plataforma');
+      on = on || localStorage.getItem('ondalab_plataforma') === '1';
+    } catch(e){}
+    if (on) document.getElementById('nav-plataforma').hidden = false;
+  })();
+</script>
 
   <section class="of-hero">
     <div class="of-hero-inner">
