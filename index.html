@@ -218,11 +218,32 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
   .nav-dd.open > .nav-dd-menu { display: block; }
   .nav-dd-menu li a { padding: 0.55rem 0.6rem; }
 }
-/* ---- botao "Acessar plataforma": escondido; aparece so com ?plataforma=ver (desliga com ?plataforma=sair) ---- */
+/* ---- botao "Acessar plataforma": visivel para todos, sem levar a lugar nenhum; com ?plataforma=ver abre o login (desliga com ?plataforma=sair) ---- */
+.nav-links button.nav-plataforma { background: none; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
 .nav-links .nav-plataforma { border: 1.5px solid var(--teal); color: var(--teal); padding: 0.5rem 1.2rem; border-radius: 4px; font-weight: 600; }
 .nav-links .nav-plataforma:hover { background: var(--teal); color: #fff; }
 @media (min-width: 901px) and (max-width: 1180px) { .nav-links:has(.nav-plataforma-item:not([hidden])) { gap: 1rem; } }
-@media (max-width: 900px) { .nav-links.open > li > .nav-plataforma { display: inline-block; padding: 0.55rem 1.3rem; margin-top: 0.8rem; } }
+@media (max-width: 900px) { .nav-links.open > li > .nav-plataforma { font-size: 1rem; display: inline-block; padding: 0.55rem 1.3rem; margin-top: 0.8rem; } }
+/* ---- video da plataforma na abertura ---- */
+.hero.hero-com-video { padding: 120px 6% 70px; min-height: 0; }
+.hero-com-video .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; width: 100%; max-width: 1320px; }
+.hero-com-video .hero-inner { align-items: flex-start; text-align: left; }
+.hero-com-video h1 { font-size: clamp(2.5rem, 4.1vw, 3.9rem); margin-bottom: 1.6rem; }
+.hero-com-video .hero-eyebrow { margin-bottom: 1.4rem; }
+.hero-com-video .hero-divider { margin-bottom: 1.6rem; }
+.hero-com-video .hero-sub { text-align: left; font-size: 1.08rem; margin-bottom: 2rem; }
+.hero-com-video .hero-btns { justify-content: flex-start; }
+.abertura-video { position: relative; border-radius: 10px; overflow: hidden; box-shadow: 0 24px 60px rgba(44,46,131,0.22); background: var(--navy); }
+.abertura-video video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; }
+.abertura-som { position: absolute; top: 1rem; right: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; background: var(--navy); color: #fff; border: 1.5px solid rgba(255,255,255,0.75); border-radius: 999px; padding: 0.6rem 1.2rem; font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+.abertura-som:hover { background: var(--teal); }
+.abertura-som[hidden] { display: none; }
+@media (max-width: 1000px) {
+  .hero.hero-com-video { padding: 104px 6% 60px; }
+  .hero-com-video .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+  .hero-com-video .abertura-video { order: -1; }
+  .abertura-som { top: 0.6rem; right: 0.6rem; padding: 0.45rem 0.9rem; font-size: 0.82rem; }
+}
 </style>
 </head>
 <body>
@@ -242,7 +263,7 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
     <li><a href="projeto-proprietario.html">Projeto Proprietário</a></li>
     <li><a href="quem-somos.html">Quem Somos</a></li>
     <li><a href="contato.html" class="nav-cta">Fale com a gente</a></li>
-    <li class="nav-plataforma-item" id="nav-plataforma" hidden><a href="https://plataforma-inteligencia-viva.vercel.app" class="nav-plataforma" target="_blank" rel="noopener">Acessar plataforma</a></li>
+    <li class="nav-plataforma-item"><button type="button" class="nav-plataforma" id="nav-plataforma">Acessar plataforma</button></li>
   </ul>
 </nav>
 <script>
@@ -253,11 +274,12 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
       if (v === 'sair') localStorage.removeItem('ondalab_plataforma');
       on = on || localStorage.getItem('ondalab_plataforma') === '1';
     } catch(e){}
-    if (on) document.getElementById('nav-plataforma').hidden = false;
+    if (on) document.getElementById('nav-plataforma').addEventListener('click', function(){ window.open('https://plataforma-inteligencia-viva.vercel.app', '_blank', 'noopener'); });
   })();
 </script>
 
-  <section class="hero">
+  <section class="hero hero-com-video">
+    <div class="hero-grid">
     <div class="hero-inner">
       <span class="hero-eyebrow">Onda Lab · pesquisa, estratégia e inteligência aplicada</span>
       <h1>Pesquisa na era da IA <em>exige método.</em></h1>
@@ -268,6 +290,20 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
         <a href="contato.html" class="btn btn-ghost">Fale com a Onda Lab</a>
       </div>
     </div>
+    <div class="abertura-video">
+      <video id="video-abertura" src="video-plataforma.mp4" poster="video-plataforma-capa.jpg" autoplay muted playsinline controls preload="metadata" aria-label="Vídeo de apresentação da Plataforma de Inteligência Viva, com legendas"></video>
+      <button type="button" class="abertura-som" id="abertura-som">Ouvir com som</button>
+    </div>
+    </div>
+    <script>
+      (function(){
+        var v = document.getElementById('video-abertura'), b = document.getElementById('abertura-som');
+        v.muted = true;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+        b.addEventListener('click', function(){ v.muted = false; v.volume = 1; v.currentTime = 0; v.play(); b.hidden = true; });
+        v.addEventListener('volumechange', function(){ b.hidden = !v.muted; });
+      })();
+    </script>
   </section>
 
   <section class="problema on-white fade-in">

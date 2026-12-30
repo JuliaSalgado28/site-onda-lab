@@ -218,11 +218,12 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
   .nav-dd.open > .nav-dd-menu { display: block; }
   .nav-dd-menu li a { padding: 0.55rem 0.6rem; }
 }
-/* ---- botao "Acessar plataforma": escondido; aparece so com ?plataforma=ver (desliga com ?plataforma=sair) ---- */
+/* ---- botao "Acessar plataforma": visivel para todos, sem levar a lugar nenhum; com ?plataforma=ver abre o login (desliga com ?plataforma=sair) ---- */
+.nav-links button.nav-plataforma { background: none; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
 .nav-links .nav-plataforma { border: 1.5px solid var(--teal); color: var(--teal); padding: 0.5rem 1.2rem; border-radius: 4px; font-weight: 600; }
 .nav-links .nav-plataforma:hover { background: var(--teal); color: #fff; }
 @media (min-width: 901px) and (max-width: 1180px) { .nav-links:has(.nav-plataforma-item:not([hidden])) { gap: 1rem; } }
-@media (max-width: 900px) { .nav-links.open > li > .nav-plataforma { display: inline-block; padding: 0.55rem 1.3rem; margin-top: 0.8rem; } }
+@media (max-width: 900px) { .nav-links.open > li > .nav-plataforma { font-size: 1rem; display: inline-block; padding: 0.55rem 1.3rem; margin-top: 0.8rem; } }
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
     <li><a href="projeto-proprietario.html">Projeto Proprietário</a></li>
     <li><a href="quem-somos.html">Quem Somos</a></li>
     <li><a href="contato.html" class="nav-cta">Fale com a gente</a></li>
-    <li class="nav-plataforma-item" id="nav-plataforma" hidden><a href="https://plataforma-inteligencia-viva.vercel.app" class="nav-plataforma" target="_blank" rel="noopener">Acessar plataforma</a></li>
+    <li class="nav-plataforma-item"><button type="button" class="nav-plataforma" id="nav-plataforma">Acessar plataforma</button></li>
   </ul>
 </nav>
 <script>
@@ -253,7 +254,7 @@ h1, h2, h3, h4, .section-title, .problema-quote, .psv-frase,
       if (v === 'sair') localStorage.removeItem('ondalab_plataforma');
       on = on || localStorage.getItem('ondalab_plataforma') === '1';
     } catch(e){}
-    if (on) document.getElementById('nav-plataforma').hidden = false;
+    if (on) document.getElementById('nav-plataforma').addEventListener('click', function(){ window.open('https://plataforma-inteligencia-viva.vercel.app', '_blank', 'noopener'); });
   })();
 </script>
 
